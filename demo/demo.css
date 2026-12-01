@@ -1,0 +1,192 @@
+/* The demo page only. On the site, the host's own styles dress the flight; these follow them closely. */
+:root {
+  --paper: #eff1ee;
+  --ink: #0c151c;
+  --ink-2: #2b3941;
+  --ink-3: #4b5b64;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1rem/1.6 ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+main {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+}
+h1 {
+  margin: 0 0 0.25rem;
+  font:
+    500 2rem/1.2 ui-serif,
+    Georgia,
+    serif;
+}
+header p {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--ink-2);
+}
+[data-hint-touch] {
+  color: var(--ink);
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+.flight {
+  margin: 0;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgb(12 21 28 / 0.08),
+    0 12px 32px -18px rgb(12 21 28 / 0.35);
+  background-color: #e2ebf0;
+  background-image: image-set(url('pictures/home-wide-a@1x.webp') 1x, url('pictures/home-wide-a@2x.webp') 2x);
+  background-repeat: no-repeat;
+  /* (the flight shows the picture from 5 % to 70 % of its height) */
+  background-size: auto 153.85%;
+  background-position: 0 14.29%;
+  isolation: isolate;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  transition: opacity 500ms var(--ease-out);
+}
+.flight[data-flight='on'] canvas {
+  opacity: 1;
+}
+.flight[data-flying][data-touch] canvas {
+  touch-action: none;
+}
+.hud {
+  position: absolute;
+  top: 0.875rem;
+  left: 1rem;
+  display: grid;
+  row-gap: 0.4rem;
+  pointer-events: none;
+}
+.label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 400ms var(--ease-out);
+}
+.flight[data-dark] .label {
+  color: rgb(255 255 255 / 0.92);
+}
+.meter {
+  display: block;
+  width: 6.5rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: rgb(12 21 28 / 0.16);
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--ink-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+.flight[data-dark] .meter i {
+  background: rgb(255 255 255 / 0.85);
+}
+.burst {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  margin: 0;
+  font:
+    500 clamp(1.25rem, 2vw, 1.625rem) / 1.2 ui-serif,
+    Georgia,
+    serif;
+  white-space: nowrap;
+  text-shadow:
+    0 0 4px rgb(255 255 255 / 0.95),
+    0 0 18px rgb(255 255 255 / 0.9);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.btn {
+  position: absolute;
+  display: none;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 0.875rem/1 inherit;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: rgb(255 255 255 / 0.72);
+  color: var(--ink);
+}
+.start {
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.land {
+  top: 0.625rem;
+  right: 0.75rem;
+}
+.again {
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.flight[data-flight='on'][data-touch]:not([data-flying]):not([data-ascended]) .start,
+.flight[data-flight='on'][data-touch][data-flying]:not([data-ascended]) .land,
+.flight[data-flight='on'][data-ascended] .again {
+  display: inline-flex;
+}
+
+@media (max-width: 61.99rem) {
+  .stage {
+    aspect-ratio: 3 / 2;
+  }
+}
+@media (max-width: 39.99rem) {
+  .stage {
+    aspect-ratio: 4 / 5;
+    background-image: url('pictures/home-phone-a.webp');
+    /* (a phone's flight shows its picture from 10 % to 72 % of its height) */
+    background-size: auto 161.3%;
+    background-position: 0 26.32%;
+  }
+}

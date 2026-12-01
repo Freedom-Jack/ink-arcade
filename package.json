@@ -1,0 +1,33 @@
+{
+  "name": "ink-arcade",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small games played inside a Chinese ink handscroll painting. Canvas 2D, no dependencies, nothing runs when nothing moves.",
+  "author": "Qijin Xu",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./flight": {
+      "types": "./dist/flight/index.d.ts",
+      "default": "./dist/flight/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit && prettier --check .",
+    "format": "prettier --write .",
+    "demo": "node tools/demo.mjs",
+    "version": "npm run build && git add dist"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "typescript": "6.0.3"
+  }
+}

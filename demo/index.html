@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ink-arcade · sword flight</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Sword flight</h1>
+        <p>
+          A small cultivator on a flying sword, over a stretch of the painting. Gather the motes of light to break
+          through the realms, then weather the tribulation.
+          <span data-hint-touch="Tap Fly, then steer with a finger.">Move over the painting to fly.</span>
+        </p>
+      </header>
+
+      <!--
+        The contract (README.md): the host serves this markup, its pictures and its words; the flight only reads them.
+        data-wide / data-phone: the pictures of the stretch, as [[files (1x, 2x)], x, w], x and w in window widths.
+      -->
+      <figure
+        class="flight"
+        data-flight="wait"
+        data-wide='[[["pictures/home-wide-a@1x.webp","pictures/home-wide-a@2x.webp"],0,1],[["pictures/home-wide-b@1x.webp","pictures/home-wide-b@2x.webp"],0.9986,1.1437]]'
+        data-phone='[[["pictures/home-phone-a.webp"],0.53,0.5128],[["pictures/home-phone-b.webp"],1.0414,0.9689]]'
+        data-words='{"realms":["Qi Refining","Foundation Establishment","Golden Core","Nascent Soul"],"trial":"Heavenly Tribulation","ascended":"Ascended."}'
+      >
+        <div class="stage">
+          <canvas role="img" aria-label="A small cultivator on a flying sword over a painted mountain"></canvas>
+          <div class="hud">
+            <span class="label" data-realm aria-live="polite">Qi Refining</span>
+            <span class="meter" aria-hidden="true"><i data-meter></i></span>
+          </div>
+          <p class="burst" data-burst aria-hidden="true"></p>
+          <button type="button" class="btn start" data-fly-start>Fly</button>
+          <button type="button" class="btn ghost land" data-fly-land>Land</button>
+          <button type="button" class="btn again" data-fly-again>Fly again</button>
+        </div>
+      </figure>
+
+      <footer>
+        <label><input type="checkbox" id="quiet" /> Quiet (as reduced motion, or a host's "still" switch)</label>
+        <span class="state" id="state"></span>
+      </footer>
+    </main>
+
+    <script type="module">
+      import { attach } from '../dist/flight/index.js';
+
+      const box = document.getElementById('quiet');
+      const state = document.getElementById('state');
+      const quiet = () => box.checked || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.addEventListener('change', () => document.dispatchEvent(new CustomEvent('demo:quiet')));
+
+      await attach(document.querySelector('[data-flight]'), { quiet, quietEvent: 'demo:quiet', qa: true });
+
+      // (the QA handle, read twice a second while the tab is open: the demo's own little readout)
+      setInterval(() => {
+        const s = window.__flight?.state();
+        if (s) state.textContent = `${s.phase} · realm ${s.realm + 1} · qi ${s.qi}`;
+      }, 500);
+    </script>
+  </body>
+</html>
