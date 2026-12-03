@@ -48,3 +48,7 @@ on it). The site loads a game as a package pinned to a release tag; README.md ha
 - `npm run check` (types, format) and `npm run build` before every commit; CI checks that `dist/` is built from
   `src/`.
 - Node 24 (`.node-version`). Versions are exact pins.
+
+## Git attribution
+
+Omit automatic AI co-author trailers, attribution footers, and session links from commit messages and pull request titles or descriptions. Preserve existing authorship and human co-author credits.
